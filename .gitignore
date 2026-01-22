@@ -1,0 +1,74 @@
+# Node modules
+node_modules/
+package-lock.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Fabric artifacts
+*.block
+*.tx
+organizations/
+system-genesis-block/
+channel-artifacts/
+*.tar.gz
+*.id
+
+# Wallet files
+wallet/
+**/wallet/*.id
+
+# Log files
+*.log
+logs/
+
+# Docker volumes
+docker/
+data/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Output files
+output/
+results/
+*.json.bak
+movements_feasible.json
+movements_not_feasible.json
+optimized_routes.json
+inputfile.json
+optimized_routes_blockchain.json
+
+# Certificates (security)
+**/crypto-config/
+**/msp/
+*.pem
+*.key
+*.crt
+
+# Vendor files with test secrets
+**/vendor/**/appveyor.yml
+
+
+# Vendor directories (can be regenerated with go mod vendor)
+**/vendor/

@@ -1,0 +1,24 @@
+{
+  "name": "org4-optimization-integration",
+  "version": "1.0.0",
+  "description": "Node.js integration between Hyperledger Fabric Org4 and Optimization Engine",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "fetch": "node fetchInputFile.js",
+    "optimize": "node optimizeRoutes.js"
+  },
+  "keywords": [
+    "hyperledger",
+    "fabric",
+    "optimization",
+    "vrp"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "fabric-network": "^2.2.20",
+    "fabric-ca-client": "^2.2.20",
+    "child_process": "^1.0.2"
+  }
+}
