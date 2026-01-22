@@ -14,6 +14,7 @@ const ProposalDetail: React.FC = () => {
     if (proposalId) {
       fetchProposal();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [proposalId]);
 
   const fetchProposal = async () => {
