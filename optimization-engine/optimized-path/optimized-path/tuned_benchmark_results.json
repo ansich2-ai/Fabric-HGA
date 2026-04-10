@@ -1,0 +1,105 @@
+{
+  "results": [
+    {
+      "instance": "RC201",
+      "nv": 6,
+      "td": 1298.65,
+      "tann_nv": 4,
+      "tann_td": 1434.52,
+      "bks_nv": 4,
+      "bks_td": 1406.94,
+      "gap_tann": -9.47,
+      "gap_bks": -7.7,
+      "status": "\u2717 LOSES TO TANN"
+    },
+    {
+      "instance": "RC202",
+      "nv": 4,
+      "td": 891.74,
+      "tann_nv": 4,
+      "tann_td": 1398.87,
+      "bks_nv": 3,
+      "bks_td": 1367.09,
+      "gap_tann": -36.25,
+      "gap_bks": -34.77,
+      "status": "\u2713 BEATS TANN"
+    },
+    {
+      "instance": "RC203",
+      "nv": 3,
+      "td": 700.61,
+      "tann_nv": 3,
+      "tann_td": 1089.45,
+      "bks_nv": 3,
+      "bks_td": 1049.62,
+      "gap_tann": -35.69,
+      "gap_bks": -33.25,
+      "status": "\u2713 BEATS TANN"
+    },
+    {
+      "instance": "RC204",
+      "nv": 3,
+      "td": 576.47,
+      "tann_nv": 3,
+      "tann_td": 832.67,
+      "bks_nv": 3,
+      "bks_td": 798.46,
+      "gap_tann": -30.77,
+      "gap_bks": -27.8,
+      "status": "\u2713 BEATS TANN"
+    },
+    {
+      "instance": "RC205",
+      "nv": 6,
+      "td": 936.0,
+      "tann_nv": 4,
+      "tann_td": 1328.91,
+      "bks_nv": 4,
+      "bks_td": 1297.65,
+      "gap_tann": -29.57,
+      "gap_bks": -27.87,
+      "status": "\u2717 LOSES TO TANN"
+    },
+    {
+      "instance": "RC206",
+      "nv": 4,
+      "td": 797.77,
+      "tann_nv": 3,
+      "tann_td": 1178.24,
+      "bks_nv": 3,
+      "bks_td": 1146.32,
+      "gap_tann": -32.29,
+      "gap_bks": -30.41,
+      "status": "\u2717 LOSES TO TANN"
+    },
+    {
+      "instance": "RC207",
+      "nv": 3,
+      "td": 699.61,
+      "tann_nv": 3,
+      "tann_td": 1098.76,
+      "bks_nv": 3,
+      "bks_td": 1061.14,
+      "gap_tann": -36.33,
+      "gap_bks": -34.07,
+      "status": "\u2713 BEATS TANN"
+    },
+    {
+      "instance": "RC208",
+      "nv": 3,
+      "td": 627.92,
+      "tann_nv": 3,
+      "tann_td": 862.35,
+      "bks_nv": 3,
+      "bks_td": 828.14,
+      "gap_tann": -27.18,
+      "gap_bks": -24.18,
+      "status": "\u2713 BEATS TANN"
+    }
+  ],
+  "summary": {
+    "wins": 5,
+    "ties": 0,
+    "losses": 3
+  }
+}
