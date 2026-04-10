@@ -1,0 +1,95 @@
+test:
+  name: Transportation Optimization - Latency/Throughput Benchmark
+  description: Test 1 - Throughput vs Latency Analysis (Saturation Point Test)
+  workers:
+    number: 10
+  rounds:
+    # Round 1: Low Load (50 TPS)
+    - label: submitRequest-50tps
+      description: Submit transport requests at 50 TPS
+      txNumber: 500
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: workloads/submitRequest.js
+        arguments:
+          contractId: submitrequest
+          
+    # Round 2: Medium Load (100 TPS)
+    - label: submitRequest-100tps
+      description: Submit transport requests at 100 TPS
+      txNumber: 1000
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: workloads/submitRequest.js
+        arguments:
+          contractId: submitrequest
+          
+    # Round 3: High Load (150 TPS)
+    - label: submitRequest-150tps
+      description: Submit transport requests at 150 TPS
+      txNumber: 1500
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 150
+      workload:
+        module: workloads/submitRequest.js
+        arguments:
+          contractId: submitrequest
+          
+    # Round 4: Very High Load (200 TPS)
+    - label: submitRequest-200tps
+      description: Submit transport requests at 200 TPS
+      txNumber: 2000
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: workloads/submitRequest.js
+        arguments:
+          contractId: submitrequest
+          
+    # Round 5: Stress Test (250 TPS)
+    - label: submitRequest-250tps
+      description: Submit transport requests at 250 TPS (Stress)
+      txNumber: 2500
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 250
+      workload:
+        module: workloads/submitRequest.js
+        arguments:
+          contractId: submitrequest
+
+    # Round 6: Maximum Load (300 TPS)
+    - label: submitRequest-300tps
+      description: Submit transport requests at 300 TPS (Max)
+      txNumber: 3000
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 300
+      workload:
+        module: workloads/submitRequest.js
+        arguments:
+          contractId: submitrequest
+
+monitors:
+  resource:
+    - module: docker
+      options:
+        interval: 5
+        containers:
+          - peer0.org1.example.com
+          - peer0.org2.example.com
+          - peer0.org3.example.com
+          - peer0.org4.example.com
+          - orderer.example.com
