@@ -1,0 +1,73 @@
+# ─────────────────────────────────────────────────────────────
+# Transportation Optimization Platform — Docker Compose
+# Services:
+#   api        – Node.js Express backend (JWT, Fabric Gateway)
+#   optimizer  – Python Flask VRPTW optimizer
+#   frontend   – React development server
+# ─────────────────────────────────────────────────────────────
+
+services:
+  # ── Python VRPTW Optimizer (Flask + Gunicorn) ──────────────
+  optimizer:
+    build:
+      context: ../optimization-engine
+      dockerfile: Dockerfile
+    container_name: optimizer
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_PORT: "5000"
+      OPTIMIZER_TIME_LIMIT: "90"
+      OPTIMIZER_MODE: "hga"
+      OPTIMIZER_MAX_TIME: "600"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # ── Node.js Express API (Fabric Gateway + JWT) ────────────
+  api:
+    build:
+      context: ../fabric-samples/org4-optimization-integration
+      dockerfile: Dockerfile
+    container_name: api-server
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: "3001"
+      JWT_SECRET: "${JWT_SECRET:-change-me-in-production}"
+      CORS_ORIGIN: "http://localhost:3000"
+      EXPLORER_URL: "http://localhost:8080"
+      OPTIMIZER_URL: "http://optimizer:5000"
+      RATE_LIMIT: "200"
+    volumes:
+      # Mount Fabric crypto materials & connection profile (read-only)
+      - ../fabric-samples/test-network/organizations:/app/../test-network/organizations:ro
+      # Mount wallet directory
+      - ../fabric-samples/org4-optimization-integration/wallet:/app/wallet
+    depends_on:
+      optimizer:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # ── React Frontend (dev server) ───────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: "http://localhost:3001"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

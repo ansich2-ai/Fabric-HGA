@@ -175,10 +175,31 @@ const ProposalDetail: React.FC = () => {
           <span>{format(new Date(proposal.timestamp), 'MMMM dd, yyyy HH:mm:ss')}</span>
           
           <strong>Algorithm:</strong>
-          <span>Genetic Algorithm (Vehicle Routing Problem)</span>
+          <span>Hybrid Genetic Algorithm (Vehicle Routing Problem)</span>
           
           <strong>Status:</strong>
           <span className="badge badge-success">Optimized</span>
+        </div>
+      </div>
+
+      {/* Blockchain Explorer Link */}
+      <div className="card" style={{ marginTop: '1rem' }}>
+        <div className="card-header">
+          <h3 className="card-title">🔗 Blockchain Audit Trail</h3>
+        </div>
+        <div style={{ padding: '1rem' }}>
+          <p style={{ color: '#718096', marginBottom: '1rem' }}>
+            View the on-chain transaction record for this proposal on Hyperledger Explorer.
+          </p>
+          <a
+            href={`http://localhost:8080/#/transactions`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+            style={{ textDecoration: 'none', display: 'inline-block' }}
+          >
+            🔍 View on Blockchain Explorer
+          </a>
         </div>
       </div>
     </div>

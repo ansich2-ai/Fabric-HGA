@@ -8,6 +8,8 @@ import CollationsList from './pages/CollationsList';
 import ReportsList from './pages/ReportsList';
 import ProposalsList from './pages/ProposalsList';
 import ProposalDetail from './pages/ProposalDetail';
+import FleetTracking from './pages/FleetTracking';
+import CostEmissions from './pages/CostEmissions';
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
             <li><Link to="/collations">Collations</Link></li>
             <li><Link to="/reports">Reports</Link></li>
             <li><Link to="/proposals">Proposals</Link></li>
+            <li><Link to="/fleet">Fleet</Link></li>
+            <li><Link to="/cost-emissions">Cost/CO₂</Link></li>
           </ul>
         </nav>
 
@@ -37,6 +41,8 @@ function App() {
             <Route path="/reports" element={<ReportsList />} />
             <Route path="/proposals" element={<ProposalsList />} />
             <Route path="/proposals/:proposalId" element={<ProposalDetail />} />
+            <Route path="/fleet" element={<FleetTracking />} />
+            <Route path="/cost-emissions" element={<CostEmissions />} />
           </Routes>
         </main>
 
